@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار قصير أول - رياضيات الصف التاسع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .page {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .question {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-right: 5px solid #667eea;
+        }
+        .question h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        .question p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+        .option {
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        .option.selected {
+            border-color: #667eea;
+            background: #e8eeff;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        input[type="text"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+        }
+        .page-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 1.1em;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .result-card h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .result-card p {
+            font-size: 1.3em;
+        }
+        .review-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .correct {
+            border-right: 5px solid #4caf50;
+        }
+        .incorrect {
+            border-right: 5px solid #f44336;
+        }
+        .review-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .answer-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        .answer-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .answer-correct {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        .answer-wrong {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 الاختبار القصير الأول</h1>
+            <p>مادة الرياضيات - الصف التاسع - الفصل الدراسي الأول 2025/2026</p>
+        </div>
+
+        <div id="page1" class="page active">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 10%"></div>
+            </div>
+            <div class="page-indicator">صفحة 1 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال الأول: النسبة المئوية</h3>
+                <p>يعرض محل تجاري تخفيضاً على جهاز حاسوب ثمنه الأصلي 450 ريالاً عمانياً. إذا كان التخفيض 20%، احسب:</p>
+                <p><strong>أ) قيمة التخفيض بالريال العماني</strong></p>
+                <input type="number" id="q1a" placeholder="أدخل الإجابة">
+                <p style="margin-top: 15px;"><strong>ب) السعر بعد التخفيض</strong></p>
+                <input type="number" id="q1b" placeholder="أدخل الإجابة">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" disabled>السابق</button>
+                <button class="btn" onclick="nextPage(1)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%"></div>
+            </div>
+            <div class="page-indicator">صفحة 2 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال الثاني: النسبة المئوية</h3>
+                <p>اشترى محمد قميصاً في موسم التخفيضات بسعر 18 ريالاً بعد خصم 25%. ما هو السعر الأصلي للقميص؟</p>
+                <input type="number" id="q2" placeholder="أدخل الإجابة">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(2)">السابق</button>
+                <button class="btn" onclick="nextPage(2)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page3" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 30%"></div>
+            </div>
+            <div class="page-indicator">صفحة 3 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال الثالث: تحليل العدد إلى عوامله الأولية</h3>
+                <p>حلل العدد 180 إلى عوامله الأولية. اكتب الإجابة على الصورة: 2<sup>أ</sup> × 3<sup>ب</sup> × 5<sup>ج</sup></p>
+                <p><strong>قيمة أ =</strong></p>
+                <input type="number" id="q3a" placeholder="أدخل قيمة أ">
+                <p style="margin-top: 15px;"><strong>قيمة ب =</strong></p>
+                <input type="number" id="q3b" placeholder="أدخل قيمة ب">
+                <p style="margin-top: 15px;"><strong>قيمة ج =</strong></p>
+                <input type="number" id="q3c" placeholder="أدخل قيمة ج">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(3)">السابق</button>
+                <button class="btn" onclick="nextPage(3)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page4" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%"></div>
+            </div>
+            <div class="page-indicator">صفحة 4 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال الرابع: تحليل العدد إلى عوامله الأولية</h3>
+                <p>أوجد العامل المشترك الأكبر (ع.م.أ) للعددين 72 و 120</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 'q4', 'أ')">أ) 12</div>
+                    <div class="option" onclick="selectOption(this, 'q4', 'ب')">ب) 18</div>
+                    <div class="option" onclick="selectOption(this, 'q4', 'ج')">ج) 24</div>
+                    <div class="option" onclick="selectOption(this, 'q4', 'د')">د) 36</div>
+                </div>
+                <input type="hidden" id="q4">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(4)">السابق</button>
+                <button class="btn" onclick="nextPage(4)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page5" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 50%"></div>
+            </div>
+            <div class="page-indicator">صفحة 5 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال الخامس: تبسيط العبارات الجبرية</h3>
+                <p>بسّط العبارة التالية: 3س + 5س - 2س + 7</p>
+                <p>اكتب الإجابة على الصورة: أس + ب</p>
+                <p><strong>قيمة أ (معامل س) =</strong></p>
+                <input type="number" id="q5a" placeholder="أدخل معامل س">
+                <p style="margin-top: 15px;"><strong>قيمة ب (الحد الثابت) =</strong></p>
+                <input type="number" id="q5b" placeholder="أدخل الحد الثابت">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(5)">السابق</button>
+                <button class="btn" onclick="nextPage(5)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page6" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%"></div>
+            </div>
+            <div class="page-indicator">صفحة 6 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال السادس: تبسيط العبارات الجبرية</h3>
+                <p>بسّط العبارة: 4(2س - 3) + 3(س + 5)</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 'q6', 'أ')">أ) 11س + 3</div>
+                    <div class="option" onclick="selectOption(this, 'q6', 'ب')">ب) 11س - 3</div>
+                    <div class="option" onclick="selectOption(this, 'q6', 'ج')">ج) 5س + 3</div>
+                    <div class="option" onclick="selectOption(this, 'q6', 'د')">د) 5س - 3</div>
+                </div>
+                <input type="hidden" id="q6">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(6)">السابق</button>
+                <button class="btn" onclick="nextPage(6)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page7" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%"></div>
+            </div>
+            <div class="page-indicator">صفحة 7 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال السابع: تبسيط العبارات الجبرية</h3>
+                <p>احسب ناتج: (س + 3)(س - 2)</p>
+                <p>اكتب الإجابة على الصورة: س² + ب س + ج</p>
+                <p><strong>قيمة ب (معامل س) =</strong></p>
+                <input type="number" id="q7a" placeholder="أدخل معامل س">
+                <p style="margin-top: 15px;"><strong>قيمة ج (الحد الثابت) =</strong></p>
+                <input type="number" id="q7b" placeholder="أدخل الحد الثابت">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(7)">السابق</button>
+                <button class="btn" onclick="nextPage(7)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page8" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%"></div>
+            </div>
+            <div class="page-indicator">صفحة 8 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال الثامن: الصورة العلمية</h3>
+                <p>اكتب العدد 45000 بالصورة العلمية: أ × 10<sup>ن</sup></p>
+                <p><strong>قيمة أ =</strong></p>
+                <input type="number" id="q8a" step="0.1" placeholder="أدخل قيمة أ">
+                <p style="margin-top: 15px;"><strong>قيمة ن =</strong></p>
+                <input type="number" id="q8b" placeholder="أدخل قيمة ن">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(8)">السابق</button>
+                <button class="btn" onclick="nextPage(8)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page9" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 90%"></div>
+            </div>
+            <div class="page-indicator">صفحة 9 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال التاسع: الصورة العلمية</h3>
+                <p>أي من الأعداد التالية مكتوب بالصورة العلمية بشكل صحيح؟</p>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 'q9', 'أ')">أ) 0.5 × 10⁴</div>
+                    <div class="option" onclick="selectOption(this, 'q9', 'ب')">ب) 5.2 × 10³</div>
+                    <div class="option" onclick="selectOption(this, 'q9', 'ج')">ج) 52 × 10²</div>
+                    <div class="option" onclick="selectOption(this, 'q9', 'د')">د) 520 × 10¹</div>
+                </div>
+                <input type="hidden" id="q9">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(9)">السابق</button>
+                <button class="btn" onclick="nextPage(9)">التالي</button>
+            </div>
+        </div>
+
+        <div id="page10" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%"></div>
+            </div>
+            <div class="page-indicator">صفحة 10 من 10</div>
+            
+            <div class="question">
+                <h3>السؤال العاشر: الصورة العلمية</h3>
+                <p>احسب: (3 × 10⁵) × (2 × 10³)</p>
+                <p>اكتب الإجابة بالصورة العلمية: أ × 10<sup>ن</sup></p>
+                <p><strong>قيمة أ =</strong></p>
+                <input type="number" id="q10a" placeholder="أدخل قيمة أ">
+                <p style="margin-top: 15px;"><strong>قيمة ن =</strong></p>
+                <input type="number" id="q10b" placeholder="أدخل قيمة ن">
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage(10)">السابق</button>
+                <button class="btn" onclick="submitQuiz()">إنهاء الاختبار</button>
+            </div>
+        </div>
+
+        <div id="resultPage" class="page">
+            <div class="result-card">
+                <h2 id="scoreDisplay"></h2>
+                <p id="percentageDisplay"></p>
+            </div>
+            
+            <div id="reviewSection"></div>
+            
+            <div style="text-align: center;">
+                <button class="btn" onclick="location.reload()">إعادة الاختبار</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const answers = {
+            q1a: 90,
+            q1b: 360,
+            q2: 24,
+            q3a: 2,
+            q3b: 2,
+            q3c: 1,
+            q4: 'ج',
+            q5a: 6,
+            q5b: 7,
+            q6: 'أ',
+            q7a: 1,
+            q7b: -6,
+            q8a: 4.5,
+            q8b: 4,
+            q9: 'ب',
+            q10a: 6,
+            q10b: 8
+        };
+
+        const userAnswers = {};
+
+        function nextPage(current) {
+            document.getElementById('page' + current).classList.remove('active');
+            document.getElementById('page' + (current + 1)).classList.add('active');
+        }
+
+        function prevPage(current) {
+            document.getElementById('page' + current).classList.remove('active');
+            document.getElementById('page' + (current - 1)).classList.add('active');
+        }
+
+        function selectOption(element, questionId, value) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById(questionId).value = value;
+        }
+
+        function submitQuiz() {
+            for (let key in answers) {
+                const input = document.getElementById(key);
+                if (input) {
+                    userAnswers[key] = input.value;
+                }
+            }
+
+            let score = 0;
+            let total = 0;
+            const questionDetails = [
+                {id: ['q1a', 'q1b'], title: 'السؤال الأول: النسبة المئوية (تخفيض منتج)', points: 2},
+                {id: ['q2'], title: 'السؤال الثاني: النسبة المئوية (السعر الأصلي)', points: 1},
+                {id: ['q3a', 'q3b', 'q3c'], title: 'السؤال الثالث: تحليل العدد إلى عوامله الأولية', points: 1.5},
+                {id: ['q4'], title: 'السؤال الرابع: العامل المشترك الأكبر', points: 1},
+                {id: ['q5a', 'q5b'], title: 'السؤال الخامس: تبسيط العبارات الجبرية', points: 1.5},
+                {id: ['q6'], title: 'السؤال السادس: تبسيط العبارات الجبرية (الأقواس)', points: 1},
+                {id: ['q7a', 'q7b'], title: 'السؤال السابع: ضرب ذات الحدين', points: 2},
+                {id: ['q8a', 'q8b'], title: 'السؤال الثامن: الصورة العلمية', points: 1.5},
+                {id: ['q9'], title: 'السؤال التاسع: الصورة العلمية الصحيحة', points: 1},
+                {id: ['q10a', 'q10b'], title: 'السؤال العاشر: العمليات على الصورة العلمية', points: 1.5}
+            ];
+
+            let reviewHTML = '';
+
+            questionDetails.forEach(q => {
+                let questionCorrect = true;
+                let partialScore = 0;
+                let answerHTML = '';
+
+                q.id.forEach(id => {
+                    const userAns = userAnswers[id];
+                    const correctAns = answers[id];
+                    const isCorrect = String(userAns).trim() === String(correctAns).trim();
+                    
+                    if (isCorrect) {
+                        partialScore += q.points / q.id.length;
+                    } else {
+                        questionCorrect = false;
+                    }
+
+                    answerHTML += `
+                        <div class="answer-row">
+                            <span class="answer-label">${id}: إجابتك</span>
+                            <span class="${isCorrect ? 'answer-correct' : 'answer-wrong'}">
+                                ${userAns || 'لم تجب'} ${isCorrect ? '✓' : '✗'}
+                            </span>
+                        </div>
+                        <div class="answer-row">
+                            <span class="answer-label">الإجابة الصحيحة:</span>
+                            <span class="answer-correct">${correctAns}</span>
+                        </div>
+                    `;
+                });
+
+                score += partialScore;
+                total += q.points;
+
+                reviewHTML += `
+                    <div class="review-item ${questionCorrect ? 'correct' : 'incorrect'}">
+                        <h4>${q.title} - (${partialScore.toFixed(1)}/${q.points} نقطة)</h4>
+                        ${answerHTML}
+                    </div>
+                `;
+            });
+
+            const percentage = (score / total) * 100;
+            document.getElementById('scoreDisplay').textContent = `درجتك: ${score.toFixed(1)} من ${total}`;
+            document.getElementById('percentageDisplay').textContent = `النسبة المئوية: ${percentage.toFixed(1)}%`;
+            document.getElementById('reviewSection').innerHTML = reviewHTML;
+
+            document.getElementById('page10').classList.remove('active');
+            document.getElementById('resultPage').classList.add('active');
+        }
+    </script>
+</body>
+</html>
